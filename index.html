@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect | Student Resource Hub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>CampusConnect<span>.</span></h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#resources">Resources</a>
+            <a href="#myUploadsSection" id="myUploadsNavLink" hidden>My Uploads</a>
+            <a href="#myBookmarksSection" id="myBookmarksNavLink" hidden>My Bookmarks 🔖</a>
+            <a href="#about">About</a>
+            <a href="#uploadSection">Upload</a>
+            <a href="#authSection" id="authNavLink">Login / Sign Up</a>
+        </nav>
+
+        <span id="userGreeting"></span>
+        <button id="logoutBtn" hidden>Logout</button>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="hero-tag">YOUR STUDY SPACE ✨</span>
+
+                <h2>
+                    Your Campus,<br>
+                    <span>Your Resources!</span>
+                </h2>
+
+                <p>
+                    One place for notes, previous year questions
+                    and everything you need to learn better.
+                    Share knowledge, grow together.
+                </p>
+
+                <button onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
+                    Explore Resources →
+                </button>
+
+                <div class="hero-highlights">
+                    <span>📚 Study Materials</span>
+                    <span>🤝 Student Community</span>
+                    <span>✨ Learn Together</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card visual-card-main">
+                    <div class="book-icon">📚</div>
+                    <h3>Study smarter.</h3>
+                    <p>Everything in one place.</p>
+                </div>
+
+                <div class="floating-card floating-one">
+                    📝 Notes
+                </div>
+
+                <div class="floating-card floating-two">
+                    🎓 Learn & Grow
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- LOGIN / SIGNUP SECTION -->
+        <section id="authSection">
+
+            <span class="section-tag">WELCOME TO CAMPUSCONNECT</span>
+
+            <h2 id="authTitle">Login to Your Account</h2>
+
+            <div class="auth-container">
+
+                <div id="signupNameGroup" hidden>
+                    <label for="signupName">Full Name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+                <label for="authEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Enter your email"
+                >
+
+                <label for="authPassword">Password</label>
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Enter your password"
+                >
+
+                <button id="authSubmitBtn">Login</button>
+
+                <p id="authMessage"></p>
+
+                <p id="authSwitchText">
+                    Don't have an account?
+                    <button type="button" id="authSwitchBtn">Sign Up</button>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES SECTION -->
+        <section class="resources-section" id="resources">
+
+            <span class="section-tag">EXPLORE & LEARN</span>
+            <h2>Study Resources</h2>
+
+            <p id="backendStatus">Connecting to server...</p>
+
+            <p>Find study materials according to your subject.</p>
+
+            <!-- SEARCH -->
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search PDF name, subject or keyword..."
+            >
+
+            <!-- RESOURCE FILTERS -->
+            <div class="resource-filters">
+
+                <select id="subjectFilter">
+                    <option value="all">All Subjects</option>
+                    <option value="DBMS">DBMS</option>
+                    <option value="Operating Systems">Operating Systems</option>
+                    <option value="OOPs">OOPs</option>
+                    <option value="Discrete Mathematics">Discrete Mathematics</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highestRated">Highest Rated</option>
+                </select>
+
+            </div>
+
+            <p id="noResults" hidden>No matching resources found!</p>
+
+            <div class="resource-container">
+
+                <div class="resource-card">
+                    <div class="subject-icon">🗄️</div>
+                    <h3>DBMS</h3>
+                    <p>Database Management System</p>
+                    <button class="view-btn" data-subject="DBMS">
+                        View Resources →
+                    </button>
+                </div>
+
+                <div class="resource-card">
+                    <div class="subject-icon">💻</div>
+                    <h3>Operating Systems</h3>
+                    <p>Learn OS concepts and programs</p>
+                    <button class="view-btn" data-subject="Operating Systems">
+                        View Resources →
+                    </button>
+                </div>
+
+                <div class="resource-card">
+                    <div class="subject-icon">🧩</div>
+                    <h3>OOPs</h3>
+                    <p>Object Oriented Programming</p>
+                    <button class="view-btn" data-subject="OOPs">
+                        View Resources →
+                    </button>
+                </div>
+
+                <div class="resource-card">
+                    <div class="subject-icon">📐</div>
+                    <h3>Discrete Mathematics</h3>
+                    <p>Sets, Relations and Graph Theory</p>
+                    <button class="view-btn" data-subject="Discrete Mathematics">
+                        View Resources →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCE DETAILS -->
+        <section id="resourceDetails" hidden>
+
+            <h2 id="resourceTitle">Subject Resources</h2>
+
+            <div id="resourceList"></div>
+
+            <button id="closeResources">
+                Close Resources
+            </button>
+
+        </section>
+
+
+        <!-- MY UPLOADS SECTION -->
+        <section id="myUploadsSection" hidden>
+
+            <span class="section-tag">YOUR CONTRIBUTIONS</span>
+
+            <h2>My Uploads 📂</h2>
+
+            <p>All the study materials you have shared.</p>
+
+            <div id="myUploadsList"></div>
+
+            <p id="myUploadsMessage"></p>
+
+            <button id="refreshMyUploadsBtn">
+                Refresh My Uploads ↻
+            </button>
+
+        </section>
+
+
+        <!-- MY BOOKMARKS SECTION -->
+        <section id="myBookmarksSection" hidden>
+
+            <span class="section-tag">YOUR SAVED MATERIALS</span>
+
+            <h2>My Bookmarks 🔖</h2>
+
+            <p>All your favourite study materials in one place.</p>
+
+            <div id="myBookmarksList"></div>
+
+            <p id="myBookmarksMessage"></p>
+
+            <button id="refreshMyBookmarksBtn">
+                Refresh Bookmarks ↻
+            </button>
+
+        </section>
+
+
+        <!-- UPLOAD SECTION -->
+        <section id="uploadSection">
+
+            <span class="section-tag">SHARE YOUR KNOWLEDGE</span>
+
+            <h2>Upload Study Material</h2>
+
+            <p>Have useful notes? Share them with your fellow students.</p>
+
+            <select id="uploadSubject">
+                <option value="">Select Subject</option>
+                <option value="DBMS">DBMS</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="OOPs">OOPs</option>
+                <option value="Discrete Mathematics">Discrete Mathematics</option>
+            </select>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,application/pdf"
+            >
+
+            <button id="uploadBtn">Upload PDF ↑</button>
+
+            <p id="uploadMessage"></p>
+
+            <h3>Available Files</h3>
+
+            <div id="uploadedFiles"></div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+
+            <span class="section-tag">OUR PURPOSE</span>
+
+            <h2>About CampusConnect</h2>
+
+            <p>
+                CampusConnect is a student resource sharing platform
+                where students can find and share notes, PDFs and
+                useful academic materials. Our goal is to make
+                learning easier through collaboration.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>CampusConnect.</h3>
+        <p>Learn Together. Grow Together. 💜</p>
+        <p>© 2026 CampusConnect | Made for Students</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
